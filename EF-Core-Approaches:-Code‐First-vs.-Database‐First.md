@@ -1,9 +1,28 @@
-Below is a sample Wiki page (in Markdown) that explains both the **Code-First** and **Database-First** approaches using EF Core (for .NET 9). You can add this to your repository (for example, as `EFCoreApproaches.md`) as part of your documentation.
-
 
 # EF Core Approaches: Code-First vs. Database-First
 
-This wiki page provides an overview of two primary approaches for working with Entity Framework Core (EF Core) in your projects: **Code-First** and **Database-First**. Both approaches have their own strengths and are suited for different scenarios.
+This document provides an overview of two primary approaches for working with Entity Framework Core (EF Core) in your projects: **Code-First** and **Database-First**. It also includes instructions for running SQL Server via Docker.
+
+---
+
+## Running SQL Server with Docker
+
+Before you begin, ensure that you have Docker installed on your machine. You can pull and run a SQL Server container with the following commands:
+
+1. **Pull the SQL Server Docker image:**
+
+   ```bash
+   docker pull mcr.microsoft.com/mssql/server:2019-latest
+   ```
+
+2. **Run the SQL Server container:**
+
+   ```bash
+   docker run -e "ACCEPT_EULA=Y" -e "SA_PASSWORD=YourStrong@Passw0rd" -p 1433:1433 --name sqlserver -d mcr.microsoft.com/mssql/server:2019-latest
+   ```
+
+   - This command starts SQL Server on port 1433.
+   - Make sure to replace `YourStrong@Passw0rd` with a strong password that meets SQL Server's complexity requirements.
 
 ---
 
@@ -11,15 +30,15 @@ This wiki page provides an overview of two primary approaches for working with E
 
 ### Overview
 
-In the **Code-First** approach, you define your model classes (entities) and DbContext in code. EF Core uses these definitions to generate the database schema. This approach is ideal when:
+In the **Code-First** approach, you define your model classes (entities) and the DbContext in code. EF Core then uses these definitions to generate the database schema via migrations. This approach is ideal when:
 - You’re starting a new project.
 - You want full control over your domain model.
-- You prefer managing schema changes through code (using migrations).
+- You prefer managing schema changes through code.
 
 ### Steps
 
 1. **Define Your Entity Classes**  
-   Create your model classes. For example, in your Application or Infrastructure project, you might have:
+   Create your model classes. For example:
    ```csharp
    public class Product
    {
@@ -83,7 +102,7 @@ The **Database-First** approach is used when you already have an existing databa
 ### Steps
 
 1. **Prepare Your Existing Database**  
-   Ensure that your SQL Server (or other supported database) is running and accessible. You might already have tables and relationships defined.
+   Ensure your SQL Server instance is running (for example, via Docker as shown above) and your database is accessible.
 
 2. **Scaffold the DbContext and Entities**  
    Open the Package Manager Console in Visual Studio and run the following command (adjust parameters as needed):
@@ -125,6 +144,13 @@ The **Database-First** approach is used when you already have an existing databa
 - [[EF Core Documentation](https://docs.microsoft.com/en-us/ef/core/)](https://docs.microsoft.com/en-us/ef/core/)
 - [[EF Core Migrations](https://docs.microsoft.com/en-us/ef/core/managing-schemas/migrations/)](https://docs.microsoft.com/en-us/ef/core/managing-schemas/migrations/)
 - [[Scaffold-DbContext Command](https://docs.microsoft.com/en-us/ef/core/cli/dotnet)](https://docs.microsoft.com/en-us/ef/core/cli/dotnet)
+- [[Docker SQL Server Documentation](https://docs.microsoft.com/en-us/sql/linux/quickstart-install-connect-docker)](https://docs.microsoft.com/en-us/sql/linux/quickstart-install-connect-docker)
 
 ---
 
+This document provides a quick start guide for both EF Core approaches. Use the Docker commands to run SQL Server locally, then choose the approach (code-first or database-first) that best fits your project's needs.
+```
+
+---
+
+You can save this content in a file (e.g., `EFCoreApproaches.md`) and include it in your repository as part of your documentation. This wiki explains how to create the SQL Server Docker container, and then covers both code-first and database-first methods for EF Core.
